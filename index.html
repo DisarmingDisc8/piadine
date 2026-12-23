@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piadine di Natale</title>
+<meta name="description" content="Ci vediamo per Natale: scegli la tua piadina e guarda cosa ordinano gli altri.">
+<meta property="og:title" content="Piadine di Natale">
+<meta property="og:description" content="Ci vediamo per Natale: scegli la tua piadina e guarda cosa ordinano gli altri.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f3d9a4'/%3E%3Cg fill='%23a8642a'%3E%3Ccircle cx='11' cy='11' r='3'/%3E%3Ccircle cx='21' cy='14' r='2.4'/%3E%3Ccircle cx='14' cy='22' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a15);--ink:light-dark(#10241b,#f0f7f3);--dim:light-dark(#50645a,#a9c2b5);--line:light-dark(#d5e4db,#2c463a);--soft:light-dark(#eef6f1,#172a22);--red:light-dark(#cf2318,#c4281d);--link:light-dark(#b71c12,#ff9a8d);--yel:#f6c84c;--pino:light-dark(#0e4a35,#0b3a2a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
+h1,h2,h3{font-family:Boogaloo,"Trebuchet MS",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.w{max-width:1040px;margin:auto;padding-inline:16px}
+.btn{min-height:46px;padding:8px 20px;border-radius:12px;background:var(--red);color:#fff;font-weight:800}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{background:var(--pino);color:#fff;overflow:hidden;position:relative}
+header .w{position:relative;padding-block:64px 52px}
+.pia{position:absolute;right:6px;top:40px;width:min(240px,48vw)}
+.luci{position:absolute;inset:0 auto auto 0;width:1200px;height:52px}
+.neve{position:absolute;inset:-100% 0 0;width:100%;height:200%;animation:neve 26s linear infinite}
+@keyframes neve{to{transform:translateY(50%)}}
+.luci circle{animation:luce 2.4s ease-in-out infinite alternate}.luci circle:nth-of-type(even){animation-delay:-1.2s}
+@keyframes luce{from{opacity:.55}to{opacity:1}}
+.terra{position:absolute;left:0;bottom:-1px;width:100%;height:34px;fill:var(--bg)}
+h1{font-size:clamp(38px,9vw,60px);max-width:6.5em}
+#chi{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;max-width:62%}
+#chi button{min-height:44px;text-decoration:underline;padding:0 4px;font-weight:600}
+#chi .btn{background:#fff;color:#a5160d;text-decoration:none;padding:8px 20px;font-weight:800}
+.avviso{color:#2b1c00;font-size:15px}.avviso p{margin:8px 0;padding:10px 14px;background:var(--yel);border-radius:12px}
+#demo p{background:#10241b;color:#fff}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px}
+nav button{flex:1;max-width:220px;min-height:52px;font-weight:800;color:var(--dim);border-bottom:4px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+<svg class="neve" aria-hidden="true" fill="#fff" opacity=".55"><circle cx="42%" cy="46.5%" r="3.5"/><circle cx="42%" cy="96.5%" r="3.5"/><circle cx="84%" cy="3.3%" r="1.5"/><circle cx="84%" cy="53.3%" r="1.5"/><circle cx="47%" cy="29.0%" r="2"/><circle cx="47%" cy="79.0%" r="2"/><circle cx="5%" cy="5.1%" r="3.5"/><circle cx="5%" cy="55.1%" r="3.5"/><circle cx="9%" cy="12.6%" r="3.5"/><circle cx="9%" cy="62.6%" r="3.5"/><circle cx="8%" cy="40.7%" r="1.5"/><circle cx="8%" cy="90.7%" r="1.5"/><circle cx="29%" cy="31.3%" r="1.5"/><circle cx="29%" cy="81.3%" r="1.5"/><circle cx="74%" cy="29.1%" r="1.5"/><circle cx="74%" cy="79.1%" r="1.5"/><circle cx="29%" cy="3.2%" r="2"/><circle cx="29%" cy="53.2%" r="2"/><circle cx="38%" cy="21.1%" r="1.5"/><circle cx="38%" cy="71.1%" r="1.5"/><circle cx="74%" cy="15.8%" r="2"/><circle cx="74%" cy="65.8%" r="2"/><circle cx="14%" cy="28.9%" r="2"/><circle cx="14%" cy="78.9%" r="2"/><circle cx="48%" cy="5.7%" r="1.5"/><circle cx="48%" cy="55.7%" r="1.5"/><circle cx="73%" cy="3.9%" r="2"/><circle cx="73%" cy="53.9%" r="2"/><circle cx="64%" cy="33.7%" r="3.5"/><circle cx="64%" cy="83.7%" r="3.5"/><circle cx="41%" cy="23.3%" r="3.5"/><circle cx="41%" cy="73.3%" r="3.5"/><circle cx="47%" cy="15.4%" r="2"/><circle cx="47%" cy="65.4%" r="2"/><circle cx="90%" cy="38.4%" r="1.5"/><circle cx="90%" cy="88.4%" r="1.5"/><circle cx="74%" cy="15.4%" r="3.5"/><circle cx="74%" cy="65.4%" r="3.5"/><circle cx="44%" cy="36.0%" r="2.5"/><circle cx="44%" cy="86.0%" r="2.5"/><circle cx="78%" cy="48.0%" r="1.5"/><circle cx="78%" cy="98.0%" r="1.5"/><circle cx="66%" cy="21.1%" r="2.5"/><circle cx="66%" cy="71.1%" r="2.5"/><circle cx="20%" cy="45.8%" r="3.5"/><circle cx="20%" cy="95.8%" r="3.5"/><circle cx="6%" cy="47.2%" r="1.5"/><circle cx="6%" cy="97.2%" r="1.5"/><circle cx="98%" cy="27.8%" r="2.5"/><circle cx="98%" cy="77.8%" r="2.5"/><circle cx="44%" cy="34.4%" r="3.5"/><circle cx="44%" cy="84.4%" r="3.5"/><circle cx="75%" cy="39.3%" r="1.5"/><circle cx="75%" cy="89.3%" r="1.5"/><circle cx="12%" cy="46.3%" r="3.5"/><circle cx="12%" cy="96.3%" r="3.5"/><circle cx="90%" cy="32.9%" r="1.5"/><circle cx="90%" cy="82.9%" r="1.5"/><circle cx="94%" cy="34.7%" r="3.5"/><circle cx="94%" cy="84.7%" r="3.5"/><circle cx="37%" cy="35.4%" r="2.5"/><circle cx="37%" cy="85.4%" r="2.5"/><circle cx="3%" cy="46.2%" r="2.5"/><circle cx="3%" cy="96.2%" r="2.5"/><circle cx="22%" cy="30.3%" r="3.5"/><circle cx="22%" cy="80.3%" r="3.5"/><circle cx="8%" cy="11.5%" r="2.5"/><circle cx="8%" cy="61.5%" r="2.5"/></svg>
+<svg class="luci" viewBox="0 0 1200 52" aria-hidden="true"><path d="M0 6q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0" fill="none" stroke="#06251a" stroke-width="3"/><rect x="17" y="16" width="6" height="6" fill="#06251a"/><circle cx="20" cy="28" r="7" fill="#ff5a4a"/><rect x="57" y="25" width="6" height="6" fill="#06251a"/><circle cx="60" cy="37" r="7" fill="#f6c84c"/><rect x="97" y="16" width="6" height="6" fill="#06251a"/><circle cx="100" cy="28" r="7" fill="#7fd6ff"/><rect x="137" y="16" width="6" height="6" fill="#06251a"/><circle cx="140" cy="28" r="7" fill="#ffffff"/><rect x="177" y="25" width="6" height="6" fill="#06251a"/><circle cx="180" cy="37" r="7" fill="#ff5a4a"/><rect x="217" y="16" width="6" height="6" fill="#06251a"/><circle cx="220" cy="28" r="7" fill="#f6c84c"/><rect x="257" y="16" width="6" height="6" fill="#06251a"/><circle cx="260" cy="28" r="7" fill="#7fd6ff"/><rect x="297" y="25" width="6" height="6" fill="#06251a"/><circle cx="300" cy="37" r="7" fill="#ffffff"/><rect x="337" y="16" width="6" height="6" fill="#06251a"/><circle cx="340" cy="28" r="7" fill="#ff5a4a"/><rect x="377" y="16" width="6" height="6" fill="#06251a"/><circle cx="380" cy="28" r="7" fill="#f6c84c"/><rect x="417" y="25" width="6" height="6" fill="#06251a"/><circle cx="420" cy="37" r="7" fill="#7fd6ff"/><rect x="457" y="16" width="6" height="6" fill="#06251a"/><circle cx="460" cy="28" r="7" fill="#ffffff"/><rect x="497" y="16" width="6" height="6" fill="#06251a"/><circle cx="500" cy="28" r="7" fill="#ff5a4a"/><rect x="537" y="25" width="6" height="6" fill="#06251a"/><circle cx="540" cy="37" r="7" fill="#f6c84c"/><rect x="577" y="16" width="6" height="6" fill="#06251a"/><circle cx="580" cy="28" r="7" fill="#7fd6ff"/><rect x="617" y="16" width="6" height="6" fill="#06251a"/><circle cx="620" cy="28" r="7" fill="#ffffff"/><rect x="657" y="25" width="6" height="6" fill="#06251a"/><circle cx="660" cy="37" r="7" fill="#ff5a4a"/><rect x="697" y="16" width="6" height="6" fill="#06251a"/><circle cx="700" cy="28" r="7" fill="#f6c84c"/><rect x="737" y="16" width="6" height="6" fill="#06251a"/><circle cx="740" cy="28" r="7" fill="#7fd6ff"/><rect x="777" y="25" width="6" height="6" fill="#06251a"/><circle cx="780" cy="37" r="7" fill="#ffffff"/><rect x="817" y="16" width="6" height="6" fill="#06251a"/><circle cx="820" cy="28" r="7" fill="#ff5a4a"/><rect x="857" y="16" width="6" height="6" fill="#06251a"/><circle cx="860" cy="28" r="7" fill="#f6c84c"/><rect x="897" y="25" width="6" height="6" fill="#06251a"/><circle cx="900" cy="37" r="7" fill="#7fd6ff"/><rect x="937" y="16" width="6" height="6" fill="#06251a"/><circle cx="940" cy="28" r="7" fill="#ffffff"/><rect x="977" y="16" width="6" height="6" fill="#06251a"/><circle cx="980" cy="28" r="7" fill="#ff5a4a"/><rect x="1017" y="25" width="6" height="6" fill="#06251a"/><circle cx="1020" cy="37" r="7" fill="#f6c84c"/><rect x="1057" y="16" width="6" height="6" fill="#06251a"/><circle cx="1060" cy="28" r="7" fill="#7fd6ff"/><rect x="1097" y="16" width="6" height="6" fill="#06251a"/><circle cx="1100" cy="28" r="7" fill="#ffffff"/><rect x="1137" y="25" width="6" height="6" fill="#06251a"/><circle cx="1140" cy="37" r="7" fill="#ff5a4a"/><rect x="1177" y="16" width="6" height="6" fill="#06251a"/><circle cx="1180" cy="28" r="7" fill="#f6c84c"/></svg>
+<div class="w">
+  <svg class="pia" viewBox="0 0 300 330" aria-hidden="true"><circle cx="150" cy="190" r="128" fill="#d9a95e"/><circle cx="148" cy="187" r="122" fill="#f6dfae"/><g fill="#c98a45"><ellipse cx="82" cy="236" rx="17" ry="13"/><ellipse cx="150" cy="282" rx="20" ry="12"/><ellipse cx="222" cy="232" rx="16" ry="19"/><ellipse cx="58" cy="180" rx="11" ry="15"/><ellipse cx="238" cy="172" rx="12" ry="15"/></g><g fill="#5a2c10"><circle cx="112" cy="188" r="9"/><circle cx="182" cy="188" r="9"/></g><path d="M112 222q35 34 70 0" fill="none" stroke="#5a2c10" stroke-width="8" stroke-linecap="round"/><g fill="#ee9a80" opacity=".8"><circle cx="92" cy="212" r="12"/><circle cx="203" cy="212" r="12"/></g><path d="M58 122C70 40 150 4 226 40c30 14 48 44 50 84-20-26-34-34-52-34 8 12 12 22 14 34Z" fill="#d42a1f"/><path d="M224 90c18 0 32 8 52 34-2-40-20-70-50-84 6 16 6 34-2 50Z" fill="#a51b12"/><circle cx="274" cy="136" r="20" fill="#fff"/><rect x="42" y="106" width="212" height="38" rx="19" fill="#fff"/><path d="M61 144h174a19 19 0 0 0 18-13c-60 8-140 8-210 0a19 19 0 0 0 18 13Z" fill="#dbe7e6"/></svg>
+  <h1>Piadine<br>di Natale</h1>
+  <div id="chi"></div>
+</div><svg class="terra" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18C150 2 280 30 460 18s300-20 470-4 200 8 270 0v20H0Z"/></svg></header>
+<div class="avviso" id="demo" hidden><div class="w"><p>Modalità prova: gli ordini restano solo su questo dispositivo. Manca l’indirizzo dell’archivio in <b>API_URL</b>.</p></div></div>
+<div class="avviso"><div class="w"><p><b>Prezzi non aggiornati.</b> Vengono da un menu di circa 10 anni fa: il conto vero sarà più alto.</p></div></div>
+<nav><div class="w" role="tablist">
+  <button role="tab" id="t-menu" aria-controls="v-menu" aria-selected="true">Scegli</button>
+  <button role="tab" id="t-tutti" aria-controls="v-tutti" aria-selected="false">Tutti</button>
+  <button role="tab" id="t-tel" aria-controls="v-tel" aria-selected="false">Telefonata</button>
+</div></nav>
+
+<main class="w">
+<style>
+main{padding-block:18px}
+#cerca{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+#filtri{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+#filtri button{min-height:44px;padding:6px 16px;border-radius:22px;border:2px solid var(--line);font-weight:600}
+#filtri button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nota-v{color:var(--dim);font-size:14px;margin:8px 0 0}
+#menu h2{font-size:30px;margin:26px 0 4px}
+#menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));column-gap:36px}
+#menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+#menu li.si{background:var(--soft);margin-inline:-10px;padding-inline:10px;border-radius:12px}
+#menu h3{font-size:22px}#menu h3 small{font:600 14px "Nunito Sans",sans-serif;color:var(--dim);margin-left:8px;white-space:nowrap}
+#menu p{margin:2px 0 0;color:var(--dim);font-size:15px}
+.qta{display:flex;align-items:center;gap:4px}.qta b{min-width:22px;text-align:center}
+.qta button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);font-size:22px;font-weight:800;line-height:1}
+.qta .piu{background:var(--red);border-color:var(--red);color:#fff}
+.pers{min-height:44px;padding:4px 0;color:var(--link);text-decoration:underline;font-weight:600;font-size:15px}
+.n{display:inline-block;background:var(--red);color:#fff;border-radius:12px;padding:0 9px;font:800 14px/22px "Nunito Sans",sans-serif;margin-left:8px;vertical-align:middle}
+#mio-box{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:18px}#mio-box h2{font-size:28px;margin-bottom:4px}
+#mio-box li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}#mio-box ul{list-style:none;margin:0;padding:0}
+#mio-box p{margin:0;color:var(--dim);font-size:15px}
+#crea{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:14px;background:var(--yel);color:#2b1c00;border-radius:18px;padding:14px 18px;margin-bottom:18px}
+#crea b{font:400 26px/1.1 Boogaloo,sans-serif;display:block}#crea i{font:800 30px/1 "Nunito Sans",sans-serif}
+</style>
+<section id="v-menu" role="tabpanel" aria-labelledby="t-menu">
+  <div id="mio-box" hidden></div>
+  <button id="crea"><span><b>Crea la tua piadina</b>Parti da quella vuota e scegli gli ingredienti</span><i aria-hidden="true">+</i></button>
+  <input id="cerca" type="search" placeholder="Cerca un ingrediente, es. rucola" aria-label="Cerca per nome o ingrediente">
+  <div id="filtri" role="group" aria-label="Filtri"></div>
+  <p class="nota-v" id="nota-veg" hidden>Selezione basata sugli ingredienti scritti nel menu. Al telefono chiedete se l’impasto contiene strutto.</p>
+  <div id="menu"></div>
+</section>
+
+<style>
+.tot{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;background:var(--pino);color:#fff;border-radius:18px;padding:18px 20px}
+.tot strong{font:400 48px/1 Boogaloo,sans-serif;display:block}.tot span{font-size:15px}
+#v-tutti h2{font-size:30px;margin:28px 0 8px}
+.righe{list-style:none;margin:0;padding:0}.righe li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.righe li b{white-space:nowrap}.righe em{display:block;font-style:normal;color:var(--dim);font-size:14px;overflow-wrap:anywhere}
+#persone{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+#persone article{background:var(--soft);border-radius:16px;padding:14px 16px}#persone article.io{outline:3px solid var(--red)}
+#persone h3{font-size:24px;display:flex;justify-content:space-between;gap:10px;margin-bottom:4px;overflow-wrap:anywhere}#persone h3 span:last-child{white-space:nowrap}
+.az{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}a{color:var(--link)}
+</style>
+<section id="v-tutti" role="tabpanel" aria-labelledby="t-tutti" hidden>
+  <div class="tot"><div><span>Totale di tutti (prezzi vecchi)</span><strong id="gt"></strong></div><span id="conta"></span></div>
+  <div class="az"><button class="btn alt" id="invita">Copia link per gli amici</button></div>
+  <h2>Chi prende cosa</h2>
+  <div id="persone"></div>
+</section>
+
+<style>
+#v-tel h2{font-size:32px}.dire{font-size:20px;line-height:1.4;margin:8px 0}
+#somma{list-style:none;margin:14px 0;padding:0}#somma li{border-bottom:1px solid var(--line)}
+#somma label{display:grid;grid-template-columns:28px 52px minmax(0,1fr);gap:10px;padding:14px 0;cursor:pointer;align-items:start}
+#somma input{width:26px;height:26px;margin:4px 0 0;accent-color:var(--red)}#somma .q{font:400 34px/1 Boogaloo,sans-serif;color:var(--link)}
+#somma strong{font:400 26px/1.1 Boogaloo,sans-serif;display:block}#somma em{display:block;font-style:normal;font-weight:800;font-size:18px}#somma small{display:block;color:var(--dim);font-size:15px}
+#somma li:has(:checked){opacity:.45}
+.tel{display:inline-block;text-decoration:none;line-height:30px}
+</style>
+<section id="v-tel" role="tabpanel" aria-labelledby="t-tel" hidden>
+  <h2>Da leggere al telefono</h2>
+  <p class="nota-v">White Rabbit Piadineria, Scandiano. Spunta ogni riga mentre la detti.</p>
+  <div class="az"><a class="btn tel" href="tel:+390522852177">Chiama 0522 852177</a><button class="btn alt" id="copia">Copia riepilogo</button></div>
+  <p class="dire" id="intro"></p>
+  <ul id="somma"></ul>
+  <p class="dire" id="fine">«A che ora possiamo ritirare? Quanto viene in totale? Si può pagare con la carta?»</p>
+</section>
+</main>
+
+<style>
+#barra{position:fixed;inset:auto 0 0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+#barra .w{display:flex;justify-content:space-between;align-items:center;gap:12px}#barra strong{font:400 28px/1.1 Boogaloo,sans-serif;display:block}#barra span{font-size:14px;color:var(--dim)}
+dialog{width:min(420px,calc(100% - 32px));border:0;border-radius:20px;padding:24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#06140eb8}
+dialog h2{font-size:32px}dialog label{display:block;font-weight:800;margin-top:14px}dialog input{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);margin-top:4px}
+dialog small{color:var(--dim);font-size:14px;display:block;margin-top:4px}#err{color:var(--link);font-weight:600;margin:12px 0 0}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:9;width:max-content;max-width:calc(100% - 32px)}
+</style>
+<div id="barra"><div class="w"><div><strong id="mio"></strong><span id="stato"></span></div><button class="btn" id="salva">Conferma ordine</button></div></div>
+<dialog id="login"><form id="f">
+  <h2>Chi sei?</h2>
+  <label for="nome">Nome</label><input id="nome" maxlength="24" autocomplete="given-name" required>
+  <label for="pin">PIN di 4 cifre</label><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" required>
+  <small>Lo scegli tu la prima volta. Serve per modificare il tuo ordine anche da un altro telefono: non usare quello del bancomat.</small>
+  <p id="err" role="alert" hidden></p>
+  <div class="az"><button class="btn" id="entra">Entra</button><button class="btn alt" type="button" id="annulla">Guarda e basta</button></div>
+</form></dialog>
+<style>
+#ing{width:min(620px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:0}#ing[open]{display:flex;flex-direction:column}
+#ing .corpo{overflow-y:auto;padding:22px 20px 10px}#ing h3{font-size:22px;margin:18px 0 8px}#ing h3 small{font:600 14px "Nunito Sans",sans-serif;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--line);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chips.base button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.chips.base button[aria-pressed=false]{text-decoration:line-through;color:var(--dim)}
+.piede{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 20px 16px;border-top:1px solid var(--line)}.piede strong{font:400 30px/1 Boogaloo,sans-serif}.piede div{display:flex;gap:8px}
+</style>
+<dialog id="ing" aria-labelledby="ing-t"><div class="corpo" id="ing-c"></div><div class="piede"><strong id="ing-p"></strong><div><button class="btn alt" id="ing-no">Annulla</button><button class="btn" id="ing-ok">Aggiungi</button></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+// ▼▼▼ Incolla qui, tra gli apici, l'indirizzo dell'app web Google (finisce con /exec) ▼▼▼
+const API_URL = 'https://script.google.com/macros/s/AKfycbyf5XxZtyKvB8grfJ-Vi32EDmp6LdcSBw39WE0g6aa-hcsH6WYzvuoyZCkpCJPGgGdFVg/exec';
+// ▲▲▲
+
+// [id, nome, ingredienti, prezzo in centesimi, categorie]
+const MENU = [
+ ['Le nostre piade', [
+  ['superbia','Superbia','crudo, mozzarella, salsa gamberi, rucola',390,'salumi pesce'],
+  ['avarizia','Avarizia','mortadella, maionese',340,'salumi'],
+  ['lussuria','Lussuria','mozzarella, pomodorini, origano, maionese',380,'veg'],
+  ['ira','Ira','coppa, fontina, salsa pizzicosa, insalata',390,'salumi'],
+  ['gola','Gola','cotto, mozzarella, salsa tartara, insalata',390,'salumi'],
+  ['invidia','Invidia','speck, fontina, salsa funghi, radicchio',390,'salumi'],
+  ['accidia','Accidia','bresaola, grana, rucola',410,'salumi'],
+  ['gelosia','Gelosia','mozzarella, crema di tonno, pomodorini, insalata',410,'pesce'],
+  ['vanita','Vanità','cotto, stracchino, crema carciofi, insalata',410,'salumi'],
+  ['vendetta','Vendetta','cotto, fontina, salsa funghi, radicchio',390,'salumi'],
+  ['pigrizia','Pigrizia','mortadella, gorgonzola',340,'salumi'],
+  ['tradimento','Tradimento','speck, stracchino, crema di radicchio',390,'salumi'],
+  ['menzogna','Menzogna','cotto, stracchino, salsa capricciosa, pomodorini',410,'salumi'],
+  ['sospetto','Sospetto','crudo, mozzarella, salsa tartufata',410,'salumi'],
+  ['capriccio','Capriccio','coppa, gorgonzola, crema di olive verdi',410,'salumi'],
+  ['tormento','Tormento','speck, stracchino, salsa gamberi, rucola',390,'salumi pesce'],
+  ['boiardo','Boiardo','pancetta, mozzarella, maionese, rucola, grana',420,'salumi'],
+  ['piadizza','Piadizza','mozzarella, salsa bruschetta',340,'veg'],
+  ['liffuria','Liffuria','pecorino, miele, noci',390,'veg'],
+  ['dispetto','Dispetto','salamino piccante, pecorino',370,'salumi'],
+  ['vegetariana','Vegetariana','melanzane, zucchine, peperoni, cipolla, crema carciofi, insalata',420,'veg'],
+  ['pulipul','Pulipul…','arrosto di tacchino, maionese, insalata',390,'carne'],
+  ['emiliana','Emiliana','stracchino, grana, noci, radicchio, aceto balsamico',410,'veg'],
+  ['ottantuno','Ottantuno','pancetta, mozzarella, pomodorini, grana, aceto balsamico',450,'salumi'],
+  ['furiosa','Furiosa','pancetta grigliata, fontina, salsa pizzicosa, insalata',450,'salumi'],
+  ['innamorata','Innamorata','speck, gorgonzola, noci, salsa tartufata',420,'salumi']]],
+ ['Le classiche', [
+  ['salume','Salume','a scelta: salame, crudo, cotto, mortadella, coppa, speck o pancetta',320,'salumi'],
+  ['salume-formaggio','Salume e formaggio','a scelta',340,'salumi'],
+  ['bresaola','Bresaola','bresaola',350,'salumi'],
+  ['formaggi-misti','Formaggi misti','stracchino, mozzarella, fontina, gorgonzola, pecorino',380,'veg'],
+  ['squacquerone-rucola','Squacquerone e rucola','squacquerone, rucola',340,'veg'],
+  ['mozzarella-pomodoro','Mozzarella e pomodoro','mozzarella, pomodoro',340,'veg'],
+  ['salsiccia','Salsiccia','salsiccia',340,'carne'],
+  ['salsiccia-cipolla','Salsiccia e cipolla','salsiccia, cipolla',370,'carne'],
+  ['salsiccia-peperoni','Salsiccia, cipolla e peperoni','salsiccia, cipolla, peperoni',390,'carne'],
+  ['salsiccia-verdure','Salsiccia e verdure grigliate','salsiccia, melanzane, zucchine',390,'carne'],
+  ['porchetta','Porchetta','porchetta',340,'carne'],
+  ['porchetta-stracchino','Porchetta e stracchino','porchetta, stracchino',370,'carne'],
+  ['wurstel','Würstel','würstel',340,'carne'],
+  ['wurstel-senape','Würstel e senape','würstel, senape',370,'carne'],
+  ['vuota','Piadina vuota','solo piadina',100,'veg']]],
+ ['Piadine dolci', [
+  ['dolce','Piadina dolce','nutella, marmellata o miele',290,'dolci veg'],
+  ['nutella-plus','Nutella plus','nutella con farina di cocco, granella di nocciole o riso soffiato',320,'dolci veg']]],
+ ['Crescioni (non nei weekend e festivi)', [
+  ['cr-fontina','Crescione cotto e fontina','cotto, fontina',390,'salumi crescioni'],
+  ['cr-mozzarella','Crescione cotto e mozzarella','cotto, mozzarella',390,'salumi crescioni'],
+  ['cr-pizzaiola','Crescione pizzaiola','ingredienti da chiedere',390,'crescioni'],
+  ['cr-nutella','Crescione nutella','nutella',320,'dolci veg crescioni']]]
+];
+const SALUMI = ['salame','crudo','cotto','mortadella','coppa','speck','pancetta'];
+const FORMAGGI = ['mozzarella','stracchino','squacquerone','fontina','gorgonzola','pecorino','grana'];
+// Piadine del menu in cui si deve scegliere: [titolo, opzioni]
+const SCELTE = {
+  'salume': [['Quale salume?', SALUMI]],
+  'salume-formaggio': [['Quale salume?', SALUMI], ['Quale formaggio?', FORMAGGI]],
+  'dolce': [['Quale farcitura?', ['nutella','marmellata','miele']]],
+  'nutella-plus': [['Con cosa?', ['farina di cocco','granella di nocciole','riso soffiato']]]
+};
+const BASE = { 'salume': [], 'salume-formaggio': [], 'dolce': [], 'nutella-plus': ['nutella'], 'vuota': [], 'cr-pizzaiola': [], 'mia': [] };
+// Aggiunte: [gruppo, centesimi, ingredienti]. La carne non è nel listino aggiunte: è stimata come un salume.
+const AGGIUNTE = [
+  ['Salumi', 100, [...SALUMI, 'bresaola', 'salamino piccante']],
+  ['Carne', 100, ['salsiccia','porchetta','würstel','tacchino']],
+  ['Formaggi', 50, FORMAGGI],
+  ['Verdure fresche', 30, ['insalata','rucola','radicchio','cipolla','pomodoro']],
+  ['Pomodorini', 50, ['pomodorini']],
+  ['Verdure alla griglia', 50, ['melanzane','zucchine','peperoni']],
+  ['Salse', 30, ['maionese','senape','salsa pizzicosa','salsa tartara','salsa funghi','salsa gamberi','salsa tartufata','salsa capricciosa','salsa bruschetta']],
+  ['Creme', 50, ['crema carciofi','crema di radicchio','crema di olive verdi','crema di tonno']]
+];
+const PREZZO_AGG = new Map(AGGIUNTE.flatMap(([, c, v]) => v.map(x => [x, c])));
+const MIA = ['mia', 'Piadina personalizzata', '', 100, ''];
+const FILTRI = [['','Tutte'],['veg','Vegetariane'],['salumi','Con salumi'],['carne','Con carne'],['pesce','Con pesce'],['dolci','Dolci'],['crescioni','Crescioni']];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const euro = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
+const VOCI = new Map([...MENU.flatMap(g => g[1]), MIA].map(v => [v[0], v]));
+const base = id => BASE[id] || (VOCI.get(id)?.[2] || '').split(', ').filter(Boolean);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('piade-' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { v === null ? localStorage.removeItem('piade-' + k) : localStorage.setItem('piade-' + k, JSON.stringify(v)); } catch {} }
+};
+
+let io = store.get('io', null);          // {nome, pin}
+let mie = (store.get('bozza', null) || []).map(pulita);
+let ed = null;                            // piadina aperta nella finestra ingredienti
+let modificato = store.get('bozza', null) !== null;
+let ordini = null, filtro = '', occupato = false, dopoLogin = false, versione = 0;
+
+// Una riga d'ordine: id, q, sc (scelte), via (tolti), agg (aggiunti)
+function pulita(r) { return { id: r.id, q: r.q, sc: [...(r.sc || [])], via: [...(r.via || [])], agg: [...(r.agg || [])] }; }
+const chiave = r => JSON.stringify([r.id, r.sc, [...r.via].sort(), [...r.agg].sort()]);
+const uno = r => (VOCI.get(r.id)?.[3] || 0) + r.agg.reduce((t, x) => t + (PREZZO_AGG.get(x) || 0), 0);
+const somma = righe => righe.reduce((t, r) => t + uno(r) * r.q, 0);
+const nomeDi = r => VOCI.get(r.id)?.[1] || r.id;
+function dettagli(r) {
+  const p = [];
+  if (r.sc.length) p.push('con ' + r.sc.join(' e '));
+  if (r.via.length) p.push('senza ' + r.via.join(', '));
+  if (r.agg.length) p.push((r.id === 'mia' ? 'con ' : 'aggiungere ') + r.agg.join(', '));
+  return p.join('; ');
+}
+const sistema = l => l.map(o => ({ ...o, righe: o.righe.map(pulita) }));
+const pezzi = righe => righe.reduce((t, r) => t + r.q, 0);
+const conto = (n, uno, tanti) => n + ' ' + (n === 1 ? uno : tanti);
+
+async function api(dati) {
+  if (!API_URL) return prova(dati);
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+  try {
+    // text/plain evita la richiesta preliminare CORS, che Apps Script non gestisce
+    const r = await fetch(API_URL, dati
+      ? { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dati), signal: c.signal }
+      : { signal: c.signal });
+    return await r.json();
+  } catch { return { ok: false, rete: true, errore: 'Connessione non riuscita. Riprova.' }; }
+  finally { clearTimeout(t); }
+}
+// Archivio finto, solo quando API_URL è vuoto
+function prova(d) {
+  const db = store.get('prova', {}), pub = p => ({ nome: p.nome, righe: p.righe, ora: p.ora });
+  const elenco = () => Object.values(db).map(pub);
+  if (!d) return { ok: true, ordini: elenco() };
+  const k = d.nome.trim().toLowerCase();
+  if (db[k] && db[k].pin !== d.pin) return { ok: false, codice: 'pin', errore: 'Questo nome è già usato e il PIN non corrisponde.' };
+  db[k] ??= { nome: d.nome.trim(), pin: d.pin, righe: [], ora: 0 };
+  if (d.azione === 'salva') { db[k].righe = d.righe; db[k].ora = Date.now(); }
+  store.set('prova', db);
+  return { ok: true, io: pub(db[k]), ordini: elenco() };
+}
+
+let tt;
+function toast(m) { ($('ing').open ? $('ing') : document.body).append($('toast')); $('toast').textContent = m; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 3500); }
+
+function disegnaChi() {
+  $('chi').innerHTML = io
+    ? `<span>Ciao <b>${esc(io.nome)}</b></span><button id="esci">Cambia persona</button>`
+    : `<button class="btn" id="apri">Entra e ordina</button>`;
+}
+function disegnaFiltri() {
+  $('filtri').innerHTML = FILTRI.map(([k, n]) => `<button data-f="${k}" id="f-${k || 'tutte'}" aria-pressed="${k === filtro}">${n}</button>`).join('');
+  $('nota-veg').hidden = filtro !== 'veg';
+}
+function voce([id, nome, ingr, prezzo]) {
+  const n = pezzi(mie.filter(x => x.id === id));
+  return `<li data-id="${id}"><div><h3>${esc(nome)} <small>${euro(prezzo)}</small>${n ? `<span class="n" aria-label="${n} nel tuo ordine">${n}</span>` : ''}</h3><p>${esc(ingr)}</p>
+  ${SCELTE[id] ? '' : `<button class="pers" data-pers="${id}" id="p-${id}" aria-label="Cambia ingredienti di ${esc(nome)}">Cambia ingredienti</button>`}</div>
+  <div class="qta"><button class="piu" data-add="${id}" id="a-${id}" aria-label="Aggiungi ${esc(nome)}">+</button></div></li>`;
+}
+function disegnaMio() {
+  $('mio-box').hidden = !mie.length;
+  $('mio-box').innerHTML = '<h2>Il tuo ordine</h2><ul>' + mie.map((r, i) => `<li><div><b>${esc(nomeDi(r))}</b> ${euro(uno(r) * r.q)}<p>${esc(dettagli(r))}</p>
+  <button class="pers" data-mod="${i}" id="m-${i}" aria-label="Modifica ${esc(nomeDi(r))}">Modifica</button></div>
+  <div class="qta"><button data-i="${i}" data-d="-1" id="g-${i}" aria-label="Togli una ${esc(nomeDi(r))}">−</button><b>${r.q}</b><button class="piu" data-i="${i}" data-d="1" id="h-${i}" aria-label="Un’altra ${esc(nomeDi(r))}">+</button></div></li>`).join('') + '</ul>';
+}
+// Finestra ingredienti
+function apriIng(id, i = -1) {
+  const r = i >= 0 ? mie[i] : { id, q: 1 };
+  ed = { ...pulita(r), i };
+  disegnaIng(); $('ing').showModal(); $('ing-c').scrollTop = 0;
+}
+function disegnaIng() {
+  const v = VOCI.get(ed.id), b = base(ed.id), dolce = v[4].includes('dolci');
+  const chip = (t, x, on) => `<button data-t="${t}" data-x="${esc(x)}" aria-pressed="${on}">${esc(x)}</button>`;
+  let h = `<h2 id="ing-t">${ed.id === 'mia' ? 'La tua piadina' : esc(v[1])}</h2>`;
+  (SCELTE[ed.id] || []).forEach(([t, o], n) => h += `<h3>${t}</h3><div class="chips">${o.map(x => chip('s' + n, x, ed.sc[n] === x)).join('')}</div>`);
+  if (b.length) h += `<h3>Ingredienti <small>tocca per togliere</small></h3><div class="chips base">${b.map(x => chip('v', x, !ed.via.includes(x))).join('')}</div>`;
+  if (!dolce) h += AGGIUNTE.map(([t, c, o]) => { const l = o.filter(x => !b.includes(x)); return l.length ? `<h3>${t} <small>+ ${euro(c)} l’uno</small></h3><div class="chips">${l.map(x => chip('a', x, ed.agg.includes(x))).join('')}</div>` : ''; }).join('');
+  if (ed.id === 'mia') h += '<p class="nota-v">Prezzo stimato: piadina vuota più le aggiunte del vecchio listino.</p>';
+  $('ing-c').innerHTML = h;
+  $('ing-p').textContent = euro(uno(ed) * ed.q);
+  $('ing-ok').textContent = ed.i >= 0 ? 'Salva' : 'Aggiungi';
+}
+function tocca(t, x) {
+  const gira = (l, max) => { const n = l.indexOf(x); if (n >= 0) l.splice(n, 1); else if (l.length < max) l.push(x); else toast('Massimo ' + max + ' aggiunte.'); };
+  if (t === 'v') gira(ed.via, 8); else if (t === 'a') gira(ed.agg, 8); else ed.sc[+t.slice(1)] = x;
+  const y = $('ing-c').scrollTop; disegnaIng(); $('ing-c').scrollTop = y;
+  [...$('ing-c').querySelectorAll('button')].find(b => b.dataset.t === t && b.dataset.x === x)?.focus({ preventScroll: true });
+}
+function chiudiIng() {
+  const { i, ...r } = ed;
+  const mancano = (SCELTE[r.id] || []).findIndex((_, n) => !r.sc[n]);
+  if (mancano >= 0) return toast(SCELTE[r.id][mancano][0]);
+  if (r.id === 'mia' && !r.agg.length) return toast('Scegli almeno un ingrediente.');
+  if (base(r.id).length && r.via.length === base(r.id).length && !r.agg.length && !r.sc.length) return toast('Hai tolto tutto: lascia almeno un ingrediente.');
+  if (i >= 0) mie.splice(i, 1);
+  if (metti(r, i)) $('ing').close();
+}
+function metti(r, pos = -1) {
+  const u = mie.find(x => chiave(x) === chiave(r));
+  if (u) u.q = Math.min(10, u.q + r.q);
+  else if (mie.length >= 20) { toast('Massimo 20 righe per ordine.'); return false; }
+  else mie.splice(pos >= 0 ? pos : mie.length, 0, r);
+  cambiato(); toast(nomeDi(r) + (pos >= 0 ? ' modificata' : ' aggiunta')); return true;
+}
+function disegnaMenu() {
+  const q = $('cerca').value.trim().toLowerCase();
+  const h = MENU.map(([t, voci]) => {
+    const v = voci.filter(x => (!filtro || x[4].split(' ').includes(filtro)) && (x[1] + ' ' + x[2]).toLowerCase().includes(q));
+    return v.length ? `<h2>${t}</h2><ul>${v.map(voce).join('')}</ul>` : '';
+  }).join('');
+  disegnaMio();
+  $('menu').innerHTML = h || '<p>Nessuna piadina trovata. Prova un altro ingrediente o togli il filtro.</p>';
+}
+function disegnaBarra() {
+  $('mio').textContent = 'Il tuo ordine: ' + euro(somma(mie));
+  $('stato').textContent = modificato ? 'Da confermare' : mie.length ? 'Ordine confermato' : 'Non hai ancora scelto';
+  $('salva').disabled = occupato || !modificato;
+  $('salva').textContent = occupato ? 'Salvo…' : 'Conferma ordine';
+}
+// Righe uguali (stessa piadina, stesse modifiche) diventano una sola
+function gruppi() {
+  const m = new Map();
+  for (const o of ordini || []) for (const r of o.righe) {
+    const k = chiave(r), g = m.get(k) || { k, r, q: 0, chi: [] };
+    g.q += r.q; g.chi.push(o.nome + (r.q > 1 ? ' ×' + r.q : '')); m.set(k, g);
+  }
+  return [...m.values()].sort((a, b) => nomeDi(a.r).localeCompare(nomeDi(b.r), 'it') || a.k.length - b.k.length);
+}
+const intro = n => `Buonasera, vorrei ordinare ${n === 1 ? 'una piadina' : n + ' pezzi'} da asporto per stasera.`;
+let lette = new Set();
+function disegnaTel() {
+  const g = gruppi(), n = g.reduce((t, x) => t + x.q, 0);
+  $('intro').textContent = n ? '«' + intro(n) + '»' : ordini ? 'Nessun ordine confermato, per ora.' : 'Carico gli ordini…';
+  $('fine').hidden = $('copia').disabled = !n;
+  const f = document.activeElement?.id;
+  $('somma').innerHTML = g.map((x, i) => {
+    const d = dettagli(x.r), b = base(x.r.id).filter(y => !x.r.via.includes(y));
+    return `<li><label><input type="checkbox" id="l-${i}" data-k="${esc(x.k)}" ${lette.has(x.k + x.q) ? 'checked' : ''} data-q="${x.q}"><span class="q">${x.q} ×</span><span><strong>${esc(nomeDi(x.r))}</strong>${d ? `<em>${esc(d)}</em>` : ''}${b.length ? `<small>Dentro: ${esc(b.join(', '))}</small>` : ''}<small>Per ${esc(x.chi.join(', '))}</small></span></label></li>`;
+  }).join('');
+  if (f?.startsWith('l-')) $(f)?.focus();
+}
+const testoTel = () => { const g = gruppi(); return [intro(g.reduce((t, x) => t + x.q, 0)), '', ...g.map(x => `${x.q} × ${nomeDi(x.r)}${dettagli(x.r) ? ': ' + dettagli(x.r) : ''} [${x.chi.join(', ')}]`)].join('\n'); };
+function disegnaTutti() {
+  disegnaTel();
+  if (!ordini) { $('gt').textContent = '…'; $('conta').textContent = ''; $('persone').innerHTML = '<p>Carico gli ordini…</p>'; return; }
+  const righe = ordini.flatMap(o => o.righe), con = ordini.filter(o => o.righe.length).length;
+  $('gt').textContent = euro(somma(righe));
+  $('conta').textContent = conto(pezzi(righe), 'pezzo', 'pezzi') + ' per ' + conto(con, 'persona', 'persone');
+  $('persone').innerHTML = ordini.map(o => {
+    const mio = io && o.nome.toLowerCase() === io.nome.toLowerCase();
+    return `<article class="${mio ? 'io' : ''}"><h3><span>${esc(o.nome)}${mio ? ' (tu)' : ''}</span><span>${euro(somma(o.righe))}</span></h3><ul class="righe">${
+      o.righe.map(r => `<li><span>${r.q > 1 ? Number(r.q) + ' × ' : ''}${esc(nomeDi(r))}${dettagli(r) ? `<em>${esc(dettagli(r))}</em>` : ''}</span><b>${euro(uno(r) * r.q)}</b></li>`).join('') || '<li>Sta ancora scegliendo</li>'}</ul></article>`;
+  }).join('') || '<p>Ancora nessuno. Manda il link agli amici.</p>';
+}
+function disegna() { disegnaChi(); disegnaFiltri(); disegnaMenu(); disegnaBarra(); disegnaTutti(); }
+
+function cambiato() { modificato = true; store.set('bozza', mie); const f = document.activeElement?.id; disegnaMenu(); disegnaBarra(); if (f) $(f)?.focus({ preventScroll: true }); }
+function riceviMio(o) { if (!modificato && o) { mie = o.righe.map(pulita); } }
+function apriLogin() { $('err').hidden = true; $('nome').value = io?.nome || ''; $('pin').value = ''; $('login').showModal(); }
+function dimentica() { io = null; store.set('io', null); }
+
+async function aggiorna() {
+  if (occupato) return;
+  const v = versione, r = await api();
+  if (v !== versione || occupato) return;    // nel frattempo c'è stato un salvataggio
+  if (!r.ok) { if (!ordini) { $('persone').innerHTML = '<p>Non riesco a caricare gli ordini. Riprovo tra poco.</p>'; $('intro').textContent = 'Non riesco a caricare gli ordini. Riprovo tra poco.'; } return; }
+  ordini = sistema(r.ordini);
+  if (io) {
+    const prima = JSON.stringify(mie);
+    const o = ordini.find(x => x.nome.toLowerCase() === io.nome.toLowerCase());
+    if (o) riceviMio(o); else if (!modificato) { mie = []; dimentica(); disegnaChi(); }
+    if (JSON.stringify(mie) !== prima) disegnaMenu();
+    disegnaBarra();
+  }
+  disegnaTutti();
+}
+async function salva() {
+  if (occupato) return;
+  if (!io) { dopoLogin = true; apriLogin(); return; }
+  occupato = true; versione++; disegnaBarra();
+  const inviato = JSON.stringify(mie);
+  const r = await api({ azione: 'salva', nome: io.nome, pin: io.pin, righe: mie });
+  occupato = false;
+  if (r.ok) {
+    ordini = sistema(r.ordini);
+    if (JSON.stringify(mie) === inviato) { modificato = false; store.set('bozza', null); }
+    toast(mie.length ? 'Ordine salvato' : 'Ordine svuotato'); disegnaTutti();
+  } else if (r.codice === 'pin') { apriLogin(); $('err').textContent = r.errore; $('err').hidden = false; dopoLogin = true; }
+  else toast(r.errore);
+  disegnaBarra();
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.f !== undefined) { filtro = b.dataset.f; disegnaFiltri(); disegnaMenu(); $(b.id).focus(); }
+  else if (b.dataset.add) SCELTE[b.dataset.add] ? apriIng(b.dataset.add) : metti({ id: b.dataset.add, q: 1, sc: [], via: [], agg: [] });
+  else if (b.dataset.pers) apriIng(b.dataset.pers);
+  else if (b.dataset.mod) apriIng(null, +b.dataset.mod);
+  else if (b.dataset.t) tocca(b.dataset.t, b.dataset.x);
+  else if (b.id === 'crea') apriIng('mia');
+  else if (b.id === 'ing-no') $('ing').close();
+  else if (b.id === 'ing-ok') chiudiIng();
+  else if (b.dataset.d) {
+    const r = mie[+b.dataset.i]; r.q = Math.min(10, r.q + +b.dataset.d);
+    if (r.q < 1) mie.splice(+b.dataset.i, 1);
+    cambiato();
+  }
+  else if (b.role === 'tab') vista(b.id.slice(2));
+  else if (b.id === 'apri') { dopoLogin = false; apriLogin(); }
+  else if (b.id === 'esci') { if (modificato) return toast('Prima conferma le modifiche al tuo ordine.'); dimentica(); mie = []; disegna(); dopoLogin = false; apriLogin(); }
+  else if (b.id === 'annulla') { dopoLogin = false; $('login').close(); }
+  else if (b.id === 'salva') salva();
+  else if (b.id === 'copia') copia(testoTel(), 'Riepilogo copiato');
+  else if (b.id === 'invita') copia(location.href.split('#')[0], 'Link copiato');
+});
+async function copia(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok); } catch { toast('Copia non riuscita.'); } }
+function vista(v) {
+  for (const x of ['menu', 'tutti', 'tel']) { $('v-' + x).hidden = x !== v; $('t-' + x).setAttribute('aria-selected', x === v); }
+  if (v !== 'menu') aggiorna();
+}
+$('somma').addEventListener('change', e => { const k = e.target.dataset.k + e.target.dataset.q; e.target.checked ? lette.add(k) : lette.delete(k); });
+$('cerca').addEventListener('input', disegnaMenu);
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); if (occupato) return;
+  const nome = $('nome').value.trim().replace(/\s+/g, ' '), pin = $('pin').value;
+  const errore = m => { $('err').textContent = m; $('err').hidden = false; };
+  if (nome.length < 2) return errore('Scrivi il tuo nome.');
+  if (!/^\d{4}$/.test(pin)) return errore('Il PIN deve avere 4 cifre.');
+  occupato = true; versione++; $('entra').disabled = true; $('entra').textContent = 'Entro…';
+  const r = await api({ azione: 'entra', nome, pin });
+  occupato = false; $('entra').disabled = false; $('entra').textContent = 'Entra';
+  if (!r.ok) return errore(r.errore);
+  io = { nome: r.io.nome, pin }; store.set('io', io); ordini = sistema(r.ordini);
+  // Chi rientra da un altro telefono con una bozza ritrova prima l'ordine già salvato
+  if (modificato && r.io.righe.length) {
+    for (const x of r.io.righe.map(pulita)) if (!mie.some(y => chiave(y) === chiave(x))) mie.push(x);
+    store.set('bozza', mie); toast('Ho unito le scelte al tuo ordine precedente: controlla e conferma.'); dopoLogin = false;
+  } else riceviMio(r.io);
+  $('login').close(); disegna();
+  if (dopoLogin) { dopoLogin = false; salva(); }
+});
+
+$('demo').hidden = !!API_URL;
+disegna(); aggiorna();
+setInterval(() => { if (!document.hidden) aggiorna(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) aggiorna(); });
+}
+</script>
+</body>
+</html>
